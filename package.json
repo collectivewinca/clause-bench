@@ -1,0 +1,22 @@
+{
+  "name": "clause-bench",
+  "version": "1.0.0",
+  "description": "ClauseBench by Frontier Signal — 2026 Vertical AI Data-License Benchmark & Ultra-Fast Contract Redliner powered by Fireworks Nexus Auto",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "eval:nexus": "node scripts/eval_corpus.mjs",
+    "scan:secrets": "python3 scripts/secret_scan.py"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5",
+    "wrangler": "^4.0.0"
+  }
+}
