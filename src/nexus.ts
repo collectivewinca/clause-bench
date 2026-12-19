@@ -263,7 +263,7 @@ Return JSON with exactly:
     "<dimension_id>": { "score": 0|1|2, "verdict": string, "verbatim_quote": string, "risk_rationale": string }
   }
 }
-Score 2 = strong licensor control, 1 = partial/negotiated grant, 0 = weak/silent/uncompensated. verbatim_quote must be copied from the contract, or "" if silent.
+Score 2 = strong licensor control, 1 = partial/negotiated grant, 0 = weak/silent/uncompensated. verbatim_quote must be copied verbatim (max 45 words), or "" if silent. Be crisp: executive_summary max 2 sentences, each verdict max 12 words, each risk_rationale max 2 sentences, key_loopholes max 4 short bullets.
 
 CONTRACT:
 """
@@ -295,7 +295,7 @@ Return JSON with exactly:
   ],
   "negotiation_memo": string
 }
-Include a redline for every dimension that would score below 2, and strengthening tips for dimensions already at 2. negotiation_memo must be a short plain-English summary.
+Include a redline for every dimension scoring below 2 (skip dimensions already clearly at 2 unless a vital tweak applies). Keep each issue_spotted and negotiation_fallback to 1 crisp sentence, current_clause_or_gap max 25 words, replacement_clause max 65 words of contract-ready language, and negotiation_memo max 2 sentences.
 
 CONTRACT:
 """
