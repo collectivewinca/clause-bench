@@ -1,10 +1,10 @@
 # ClauseBench
 
-**Frontier Signal // ClauseBench** — audit any data license against 2026 AI-training guardrails in under two seconds.
+**Frontier Signal // ClauseBench** — audit any data license against 2026 AI-training guardrails in a few seconds.
 
 ClauseBench is a vertical AI data-governance tool built by VE Lab. Paste a vendor ToS, an MLS feed addendum, a publisher grant, or an enterprise DaaS schedule. ClauseBench scores it across five licensor-protection clauses, diffs it against eight publicly documented 2026 deals, and drafts copy-ready redline language — all from two concurrent **Fireworks Nexus Auto** turns.
 
-Live surface: a static, light-theme, WCAG-AA editorial interface served by a Cloudflare Worker (`src/worker.ts`) with one JSON API.
+Live surface: a static, light-theme, WCAG-AA editorial interface served by a Cloudflare Worker (`src/worker.ts`) with one JSON API. Live app: [https://clause-bench.alet8891.workers.dev](https://clause-bench.alet8891.workers.dev)
 
 ---
 
@@ -59,12 +59,12 @@ Nexus Auto (`model: "auto"`) routes each request to the best available served mo
 
 **1. Coding workflow — `nexus pi`.** ClauseBench itself was built and iterated through Nexus Auto: `nexus pi` runs a coding agent backed by `model: "auto"`, so schema changes, worker routes, tests, and the editorial front end were drafted, reviewed, and fixed across routed models without pinning a single provider.
 
-**2. Dual-turn sub-2s runtime pipeline.** `auditContractWithNexusAuto()` in `src/nexus.ts` fires two `chat/completions` calls concurrently with `Promise.all`:
+**2. Dual-turn runtime pipeline (a few seconds per audit).** `auditContractWithNexusAuto()` in `src/nexus.ts` fires two `chat/completions` calls concurrently with `Promise.all`:
 
 - **Pass 1 — Evidence audit.** Scores all five dimensions, returns a verdict, a verbatim contract quote (or empty string when silent), and a risk rationale, plus the executive summary and key loopholes.
 - **Pass 2 — Protective redlines.** Diffs the contract against the selected 2026 benchmark deal and returns per-clause issue / gap / replacement clause / negotiation fallback plus a short negotiation memo.
 
-Both calls use `response_format: { type: "json_object" }`, `temperature: 0.1`, and `max_tokens: 2200`. Because the turns run in parallel, wall time is the slower of the two rather than the sum — the UI shows live wall time, served model(s), throughput (completion tok/s), and prompt/completion token totals in the Nexus Auto telemetry bar.
+Both calls use `response_format: { type: "json_object" }`, `temperature: 0.1`, and `max_tokens: 8192`. Because the turns run in parallel, wall time is the slower of the two rather than the sum — the UI shows live wall time, served model(s), throughput (completion tok/s), and prompt/completion token totals in the Nexus Auto telemetry bar.
 
 The worker never sees the API key from the browser: `FIREWORKS_API_KEY` is a Worker secret and all Fireworks traffic is server-side.
 
